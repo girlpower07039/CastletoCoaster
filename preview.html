@@ -1,0 +1,835 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Castle to Coaster | Your Disney Parks Diary</title>
+
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --pink: #f2bfd8;
+  --blue: #bfd4f2;
+  --sage: #a9baa8;
+  --cream: #faf8f3;
+  --dark: #26352d;
+  --muted: #7c897f;
+  --white: #ffffff;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--cream);
+  color: var(--dark);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* NAVIGATION */
+
+nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 20px 7%;
+  background: var(--white);
+  border-bottom: 1px solid #e9e7df;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.logo {
+  font-family: 'Playfair Display', serif;
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--dark);
+}
+
+.logo span {
+  color: #b46f99;
+}
+
+.nav-links {
+  display: flex;
+  gap: 25px;
+  align-items: center;
+}
+
+.nav-links a {
+  text-decoration: none;
+  color: var(--dark);
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.nav-links a:hover {
+  color: #b46f99;
+}
+
+.profile {
+  background: var(--pink);
+  border-radius: 50%;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+}
+
+/* HERO */
+
+.hero {
+  padding: 65px 8%;
+  background: linear-gradient(115deg, var(--pink), var(--blue));
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+
+.hero-content {
+  max-width: 650px;
+}
+
+.eyebrow {
+  text-transform: uppercase;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  margin-bottom: 15px;
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(38px, 5vw, 62px);
+  line-height: 1.1;
+  margin-bottom: 18px;
+}
+
+.hero p {
+  max-width: 480px;
+  line-height: 1.7;
+  font-size: 15px;
+}
+
+.hero-button {
+  display: inline-block;
+  margin-top: 25px;
+  background: var(--dark);
+  color: white;
+  text-decoration: none;
+  padding: 13px 23px;
+  border-radius: 7px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  border: none;
+}
+
+.hero-decoration {
+  font-size: 115px;
+  padding: 25px;
+}
+
+/* MAIN LAYOUT */
+
+.container {
+  max-width: 1250px;
+  margin: auto;
+  padding: 45px 6%;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 23px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: 26px;
+}
+
+.section-heading a {
+  font-size: 12px;
+  font-weight: 700;
+  color: #8d6280;
+  cursor: pointer;
+}
+
+/* FEATURED EXPERIENCES */
+
+.featured-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 18px;
+}
+
+.experience-card {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #eceae3;
+  transition: transform .2s;
+}
+
+.experience-card:hover {
+  transform: translateY(-5px);
+}
+
+.poster {
+  height: 205px;
+  display: grid;
+  place-items: center;
+  font-size: 65px;
+  position: relative;
+}
+
+.poster.pink { background: #f2bfd8; }
+.poster.blue { background: #bfd4f2; }
+.poster.sage { background: #a9baa8; }
+.poster.cream { background: #e8d9bd; }
+
+.poster-label {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  background: rgba(255,255,255,.85);
+  padding: 5px 9px;
+  font-size: 9px;
+  font-weight: 800;
+  border-radius: 4px;
+  text-transform: uppercase;
+}
+
+.card-info {
+  padding: 15px;
+}
+
+.card-info h3 {
+  font-size: 15px;
+  margin-bottom: 5px;
+}
+
+.card-info p {
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.rating {
+  color: #b17a9b;
+  margin-top: 10px;
+  font-size: 14px;
+  letter-spacing: 2px;
+}
+
+.card-actions {
+  display: flex;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.card-actions button {
+  flex: 1;
+  padding: 8px 5px;
+  border: none;
+  background: #f5f3ed;
+  border-radius: 5px;
+  font-size: 10px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.card-actions button:hover {
+  background: var(--pink);
+}
+
+/* TWO COLUMN SECTION */
+
+.two-column {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 35px;
+  margin-top: 55px;
+}
+
+.review {
+  background: white;
+  border: 1px solid #eceae3;
+  border-radius: 10px;
+  padding: 20px;
+  margin-bottom: 15px;
+}
+
+.review-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+.review h3 {
+  font-size: 15px;
+}
+
+.review small {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.review p {
+  font-size: 13px;
+  line-height: 1.7;
+  margin-top: 10px;
+}
+
+.review-stars {
+  color: #b17a9b;
+}
+
+/* SIDEBAR */
+
+.sidebar-card {
+  padding: 22px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+}
+
+.sidebar-card.pink { background: var(--pink); }
+.sidebar-card.blue { background: var(--blue); }
+.sidebar-card.sage { background: var(--sage); }
+
+.sidebar-card h3 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 12px;
+  font-size: 20px;
+}
+
+.sidebar-card p {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+.list-item {
+  padding: 10px 0;
+  border-bottom: 1px solid rgba(38,53,45,.15);
+  font-size: 12px;
+  font-weight: 700;
+  display: flex;
+  justify-content: space-between;
+}
+
+/* DISCOVER FILTERS */
+
+.filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  margin-bottom: 25px;
+}
+
+.filter {
+  border: 1px solid #d8d8cf;
+  padding: 9px 15px;
+  border-radius: 25px;
+  font-size: 11px;
+  font-weight: 700;
+  background: white;
+  cursor: pointer;
+}
+
+.filter.active, .filter:hover {
+  background: var(--sage);
+  border-color: var(--sage);
+}
+
+.search {
+  width: 100%;
+  padding: 14px;
+  border: 1px solid #deddd5;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-family: inherit;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--dark);
+  color: white;
+  padding: 40px 8%;
+  text-align: center;
+  margin-top: 50px;
+}
+
+footer h2 {
+  font-family: 'Playfair Display', serif;
+  margin-bottom: 10px;
+}
+
+footer p {
+  font-size: 12px;
+  color: #d2d8d0;
+  line-height: 1.8;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 850px) {
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .two-column {
+    grid-template-columns: 1fr;
+  }
+
+  .hero-decoration {
+    display: none;
+  }
+
+  .nav-links {
+    gap: 12px;
+  }
+}
+
+@media(max-width: 550px) {
+  nav {
+    padding: 16px 5%;
+  }
+
+  .nav-links a {
+    font-size: 10px;
+  }
+
+  .nav-links {
+    gap: 9px;
+  }
+
+  .profile {
+    display: none;
+  }
+
+  .featured-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .poster {
+    height: 145px;
+  }
+
+  .container {
+    padding: 35px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVIGATION -->
+
+<nav>
+  <div class="logo">CASTLE <span>TO</span> COASTER</div>
+
+  <div class="nav-links">
+    <a onclick="showPage('home')">HOME</a>
+    <a onclick="showPage('explore')">EXPLORE</a>
+    <a onclick="showPage('diary')">DIARY</a>
+    <a onclick="showPage('lists')">LISTS</a>
+  </div>
+
+  <div class="profile">C</div>
+</nav>
+
+<!-- HOME PAGE -->
+
+<div id="home">
+
+<section class="hero">
+  <div class="hero-content">
+    <div class="eyebrow">Your Disney Parks Experience, Logged</div>
+    <h1>Every ride has a story.</h1>
+    <p>
+      Discover, rate, review, and remember your favorite
+      Disney parks attractions, entertainment, and dining
+      experiences. Your personal guide to the magic.
+    </p>
+    <button class="hero-button" onclick="showPage('explore')">
+      Explore the Parks →
+    </button>
+  </div>
+  <div class="hero-decoration">🏰</div>
+</section>
+
+<main class="container">
+
+<section>
+  <div class="section-heading">
+    <h2>✦ Featured Experiences</h2>
+    <a onclick="showPage('explore')">EXPLORE ALL →</a>
+  </div>
+
+  <div class="featured-grid" id="featuredGrid">
+
+    <article class="experience-card" data-type="Ride">
+      <div class="poster pink">
+        🎠
+        <span class="poster-label">Disneyland</span>
+      </div>
+      <div class="card-info">
+        <h3>Haunted Mansion</h3>
+        <p>Dark Ride · Disneyland</p>
+        <div class="rating">★★★★★</div>
+        <div class="card-actions">
+          <button onclick="logExperience('Haunted Mansion')">+ LOG</button>
+          <button onclick="addWatchlist('Haunted Mansion')">♡ WANT</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience-card" data-type="Ride">
+      <div class="poster blue">
+        🚀
+        <span class="poster-label">EPCOT</span>
+      </div>
+      <div class="card-info">
+        <h3>Spaceship Earth</h3>
+        <p>Omnimover · EPCOT</p>
+        <div class="rating">★★★★★</div>
+        <div class="card-actions">
+          <button onclick="logExperience('Spaceship Earth')">+ LOG</button>
+          <button onclick="addWatchlist('Spaceship Earth')">♡ WANT</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience-card" data-type="Restaurant">
+      <div class="poster sage">
+        🍽️
+        <span class="poster-label">Magic Kingdom</span>
+      </div>
+      <div class="card-info">
+        <h3>Be Our Guest</h3>
+        <p>Restaurant · Magic Kingdom</p>
+        <div class="rating">★★★★☆</div>
+        <div class="card-actions">
+          <button onclick="logExperience('Be Our Guest')">+ LOG</button>
+          <button onclick="addWatchlist('Be Our Guest')">♡ WANT</button>
+        </div>
+      </div>
+    </article>
+
+    <article class="experience-card" data-type="Show">
+      <div class="poster cream">
+        🎆
+        <span class="poster-label">Hollywood Studios</span>
+      </div>
+      <div class="card-info">
+        <h3>Fantasmic!</h3>
+        <p>Nighttime Spectacular · WDW</p>
+        <div class="rating">★★★★★</div>
+        <div class="card-actions">
+          <button onclick="logExperience('Fantasmic!')">+ LOG</button>
+          <button onclick="addWatchlist('Fantasmic!')">♡ WANT</button>
+        </div>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- COMMUNITY AND REVIEWS -->
+
+<section class="two-column">
+
+<div>
+  <div class="section-heading">
+    <h2>Community Reviews</h2>
+    <a onclick="showPage('explore')">MORE REVIEWS →</a>
+  </div>
+
+  <div class="review">
+    <div class="review-top">
+      <div>
+        <h3>Haunted Mansion</h3>
+        <small>Disneyland · Reviewed by parkfan23</small>
+      </div>
+      <div class="review-stars">★★★★★</div>
+    </div>
+    <p>
+      There's something so special about the atmosphere
+      of this attraction. The details, the music, the
+      storytelling... it's a masterpiece of Imagineering.
+    </p>
+  </div>
+
+  <div class="review">
+    <div class="review-top">
+      <div>
+        <h3>Spaceship Earth</h3>
+        <small>EPCOT · Reviewed by coastergirl</small>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+    </div>
+    <p>
+      An iconic EPCOT experience. I could ride this
+      over and over just for the atmosphere and nostalgia.
+    </p>
+  </div>
+
+  <div class="review">
+    <div class="review-top">
+      <div>
+        <h3>Be Our Guest</h3>
+        <small>Magic Kingdom · Reviewed by pixiedust</small>
+      </div>
+      <div class="review-stars">★★★★☆</div>
+    </div>
+    <p>
+      Dining inside the Beast's castle is an experience
+      in itself. Definitely worth appreciating the
+      incredible theming.
+    </p>
+  </div>
+</div>
+
+<!-- SIDEBAR -->
+
+<aside>
+  <div class="sidebar-card pink">
+    <h3>Your Park Diary</h3>
+    <p>Keep track of every magical experience.</p>
+    <br>
+    <div class="list-item">
+      Experiences Logged <span id="loggedCount">0</span>
+    </div>
+    <div class="list-item">
+      On Your Wishlist <span id="wishlistCount">0</span>
+    </div>
+    <div class="list-item">
+      Reviews Written <span>0</span>
+    </div>
+  </div>
+
+  <div class="sidebar-card blue">
+    <h3>Community List</h3>
+    <p>Popular lists created by Disney fans.</p>
+    <div class="list-item">Best Disney Dark Rides <span>♡</span></div>
+    <div class="list-item">Most Underrated Attractions <span>♡</span></div>
+    <div class="list-item">Best Disney Snacks <span>♡</span></div>
+    <div class="list-item">Classic Disney Experiences <span>♡</span></div>
+  </div>
+
+  <div class="sidebar-card sage">
+    <h3>Castle to Coaster</h3>
+    <p>
+      From the history of the parks to the stories
+      behind the attractions, explore the magic
+      beyond the ride.
+    </p>
+  </div>
+</aside>
+
+</section>
+</main>
+</div>
+
+<!-- EXPLORE PAGE -->
+
+<div id="explore" class="hidden">
+<main class="container">
+  <div class="section-heading">
+    <h2>Explore the Parks</h2>
+  </div>
+
+  <p style="font-size:13px;margin-bottom:20px;">
+    Find your next favorite Disney parks experience.
+  </p>
+
+  <input class="search" id="searchInput"
+    placeholder="Search rides, restaurants, shows..."
+    oninput="filterCards()">
+
+  <div class="filters">
+    <button class="filter active" onclick="filterType('All',this)">All</button>
+    <button class="filter" onclick="filterType('Ride',this)">Rides</button>
+    <button class="filter" onclick="filterType('Show',this)">Shows</button>
+    <button class="filter" onclick="filterType('Restaurant',this)">Restaurants</button>
+  </div>
+
+  <div class="featured-grid" id="exploreGrid"></div>
+</main>
+</div>
+
+<!-- DIARY PAGE -->
+
+<div id="diary" class="hidden">
+<main class="container">
+  <div class="section-heading">
+    <h2>My Park Diary</h2>
+  </div>
+  <p style="font-size:13px;margin-bottom:25px;">
+    Your personal history of Disney parks experiences.
+  </p>
+  <div id="diaryContent">
+    <p>No experiences logged yet. Start exploring!</p>
+  </div>
+</main>
+</div>
+
+<!-- LISTS PAGE -->
+
+<div id="lists" class="hidden">
+<main class="container">
+  <div class="section-heading">
+    <h2>My Lists</h2>
+  </div>
+  <div class="sidebar-card pink">
+    <h3>My Disney Bucket List</h3>
+    <p>Your wishlist of attractions and experiences to try.</p>
+    <div id="wishlistContent">Nothing here yet!</div>
+  </div>
+  <div class="sidebar-card blue">
+    <h3>Community Favorites</h3>
+    <div class="list-item">The Ultimate Disney Dark Ride Ranking</div>
+    <div class="list-item">Disneyland's Most Nostalgic Attractions</div>
+    <div class="list-item">Best EPCOT Dining Experiences</div>
+    <div class="list-item">Best Disney Park Shows</div>
+  </div>
+</main>
+</div>
+
+<footer>
+  <h2>Castle to Coaster</h2>
+  <p>
+    Celebrating the stories, history, and magic of Disney parks.
+    <br>
+    A community for the people who love the parks.
+  </p>
+  <p style="margin-top:18px;">
+    Not affiliated with The Walt Disney Company.
+  </p>
+</footer>
+
+<script>
+
+const experiences = [
+  {name:"Haunted Mansion",type:"Ride",park:"Disneyland",emoji:"🎠",color:"pink"},
+  {name:"Spaceship Earth",type:"Ride",park:"EPCOT",emoji:"🚀",color:"blue"},
+  {name:"Be Our Guest",type:"Restaurant",park:"Magic Kingdom",emoji:"🍽️",color:"sage"},
+  {name:"Fantasmic!",type:"Show",park:"Hollywood Studios",emoji:"🎆",color:"cream"}
+];
+
+let logged = [];
+let wishlist = [];
+let activeFilter = "All";
+
+function showPage(page) {
+  ["home","explore","diary","lists"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+
+  if(page === "explore") renderExplore();
+  if(page === "diary") renderDiary();
+  if(page === "lists") renderWishlist();
+
+  window.scrollTo(0,0);
+}
+
+function logExperience(name) {
+  if(!logged.includes(name)) logged.push(name);
+  updateCounts();
+  alert(name + " added to your diary!");
+}
+
+function addWatchlist(name) {
+  if(!wishlist.includes(name)) wishlist.push(name);
+  updateCounts();
+  alert(name + " added to your wishlist!");
+}
+
+function updateCounts() {
+  document.getElementById("loggedCount").textContent = logged.length;
+  document.getElementById("wishlistCount").textContent = wishlist.length;
+}
+
+function renderExplore() {
+  const grid = document.getElementById("exploreGrid");
+  grid.innerHTML = "";
+
+  experiences.filter(e => {
+    const search = document.getElementById("searchInput").value.toLowerCase();
+    return (activeFilter === "All" || e.type === activeFilter) &&
+      (e.name.toLowerCase().includes(search) ||
+       e.park.toLowerCase().includes(search));
+  }).forEach(e => {
+    grid.innerHTML += `
+      <article class="experience-card">
+        <div class="poster ${e.color}">
+          ${e.emoji}
+          <span class="poster-label">${e.park}</span>
+        </div>
+        <div class="card-info">
+          <h3>${e.name}</h3>
+          <p>${e.type} · ${e.park}</p>
+          <div class="card-actions">
+            <button onclick="logExperience('${e.name}')">+ LOG</button>
+            <button onclick="addWatchlist('${e.name}')">♡ WANT</button>
+          </div>
+        </div>
+      </article>`;
+  });
+}
+
+function filterCards() {
+  renderExplore();
+}
+
+function filterType(type,button) {
+  activeFilter = type;
+  document.querySelectorAll(".filter").forEach(b =>
+    b.classList.remove("active")
+  );
+  button.classList.add("active");
+  renderExplore();
+}
+
+function renderDiary() {
+  const content = document.getElementById("diaryContent");
+  content.innerHTML = logged.length
+    ? logged.map(name => `<div class="review">
+        <h3>${name}</h3>
+        <small>Added to your Disney Parks Diary</small>
+      </div>`).join("")
+    : "<p>No experiences logged yet. Start exploring!</p>";
+}
+
+function renderWishlist() {
+  const content = document.getElementById("wishlistContent");
+  content.innerHTML = wishlist.length
+    ? wishlist.map(name => `<div class="list-item">${name}</div>`).join("")
+    : "Nothing here yet!";
+}
+
+renderExplore();
+
+</script>
+
+</body>
+</html>
